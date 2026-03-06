@@ -1,0 +1,47 @@
+<mvc:View controllerName="com.bosch.viewbox.demosvg.controller.Main" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" 
+xmlns:custom="com.bosch.viewbox.demosvg.controls">
+    <Page id="_IDGenPage1" title="SAP Adobe Form - ABAP Technical Field Explorer">
+        <headerContent>
+            <Button id="_IDGenButton" icon="sap-icon://print" press="onPrint" />
+            <Button id="_IDGenButton1" icon="sap-icon://download" press="onDownload" />
+        </headerContent>
+        <SplitContainer id="_IDGenSplitContainer">
+            <masterPages>
+                <Page id="_IDGenPage2" title="ABAP Bindings">
+                    <Table id="bindingTable" mode="SingleSelectMaster" selectionChange="onFieldSelect" items="{ui>/fields}">
+                        <columns>
+                            <Column id="_IDGenColumn"><Text id="_IDGenText" text="Field / Binding" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem id="_IDGenColumnListItem">
+                                <VBox id="_IDGenVBox">
+                                    <Text id="_IDGenText1" text="{ui>technicalName}"  />
+                                    <Text id="_IDGenText2" text="{ui>description}" renderWhitespace="true" />
+                                </VBox>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Page>
+            </masterPages>
+            <detailPages>
+                <Page id="_IDGenPage3">
+                    <subHeader>
+                        <OverflowToolbar id="_IDGenOverflowToolbar">
+                            <Button id="_IDGenButton2" icon="sap-icon://nav-back" press="onPrevPage" />
+                            <Text id="_IDGenText3" text="Page {ui>/currentPage} / {ui>/totalPages}" />
+                            <Button id="_IDGenButton3" icon="sap-icon://navigation-right-arrow" press="onNextPage" />
+                            <ToolbarSpacer id="_IDGenToolbarSpacer" />
+                            <Slider id="_IDGenSlider" value="{ui>/zoom}" min="1" max="3" step="0.5" width="150px" />
+                        </OverflowToolbar>
+                    </subHeader>
+                    <custom:PdfSvgViewer id="_IDGenPdfSvgViewer" 
+                        blob="{/pdfBlob}" 
+                        page="{ui>/currentPage}" 
+                        scale="{ui>/zoom}" 
+                        highlightField="{ui>/selectedField}"
+                        documentLoaded="onDocLoaded" />
+                </Page>
+            </detailPages>
+        </SplitContainer>
+    </Page>
+</mvc:View>

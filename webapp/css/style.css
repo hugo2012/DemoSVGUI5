@@ -1,0 +1,10 @@
+.pdf-field-highlight {
+    cursor: pointer;
+    transition: fill 0.2s, stroke-width 0.2s;
+}
+
+.pdf-field-highlight:hover {
+    fill: rgba(255, 255, 0, 0.4); /* Yellow on hover */
+    stroke: orange;
+    stroke-width: 2;
+}
